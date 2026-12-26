@@ -1,44 +1,150 @@
-# TeXame — Cálculo Numérico
+<p align="center">
+  <img src="img/Main.png" alt="TeXame — provas em LaTeX" width="350">
+</p>
 
-Aplicativo desktop em Python e PySide6 para montar provas dissertativas, objetivas ou híbridas de 5 a 10 questões. O TeXame sorteia os arquivos conforme a distribuição escolhida e compila o PDF usando os modelos LaTeX incluídos.
+<h1 align="center">TeXame para Cálculo Numérico</h1>
 
-[Manual de instruções](docs/Manual_TeXame.pdf)
+<p align="center">
+  <a href="#instalação-no-windows">Instalação</a> ·
+  <a href="#banco-de-questões">Banco de questões</a> ·
+  <a href="#primeira-prova">Primeira prova</a> ·
+  <a href="docs/Manual_TeXame.pdf">Manual em PDF</a>
+</p>
 
-## Instalação
+O **TeXame** é um aplicativo para professores que montam provas em LaTeX. Você escolhe os assuntos e define quantas questões de cada tipo deseja. O programa sorteia os enunciados do seu banco local, aplica o modelo de avaliação e abre o PDF pronto para revisão.
 
-Instale Python 3.10 ou superior e uma distribuição LaTeX com pdfLaTeX disponível no PATH. Na pasta do projeto, execute:
+![Prova híbrida com seis questões distribuídas entre Bases numéricas, Bissecção e Derivadas numéricas](docs/telas/hibrida.png)
 
-~~~sh
+## Funcionalidades
+
+- **Provas de 5 a 10 questões.** Escolha entre dissertativa, objetiva ou híbrida. Na híbrida, um mesmo assunto pode aparecer nos dois tipos.
+- **Controle por assunto.** Consulte a quantidade disponível, ajuste cada coluna e acompanhe quantas vagas restam. O programa verifica se a seleção é possível antes de liberar a geração.
+- **Sorteio sem repetição.** Cada arquivo entra no máximo uma vez na mesma prova. As objetivas vêm primeiro, na ordem da folha de respostas.
+- **Modelos e imagens.** Use o cabeçalho e os estilos de LaTeX incluídos ou adapte os arquivos de [Base_provas](Base_provas/). Cada assunto pode ter suas próprias figuras.
+- **Compilação automática.** Revise a distribuição, confirme o sorteio e acompanhe o progresso. O programa salva o arquivo LaTeX e o PDF numerados e mantém os auxiliares em uma pasta temporária.
+
+## Instalação no Windows
+
+Instale [Python](https://www.python.org/downloads/windows/) 3.10 ou superior, em uma versão compatível com PySide6, e uma distribuição LaTeX como o [TeX Live](https://tug.org/texlive/). Confirme no PowerShell que os dois comandos estão disponíveis no `PATH`.
+
+~~~powershell
+python --version
+pdflatex --version
+~~~
+
+### 1. Baixe o projeto
+
+[Baixe o ZIP](https://github.com/izaiasneri/TeXame/archive/refs/heads/main.zip), extraia os arquivos e abra o PowerShell na pasta que contém `requirements.txt`. Se preferir usar Git, execute estes comandos para baixar e entrar na pasta.
+
+~~~powershell
+git clone https://github.com/izaiasneri/TeXame.git
+cd TeXame
+~~~
+
+### 2. Instale as dependências e abra o programa
+
+~~~powershell
 python -m pip install -r requirements.txt
 python texame.py
 ~~~
 
-No Windows, depois da instalação, abra TeXame.bat com dois cliques.
+Nas próximas vezes, dê dois cliques em **TeXame.bat**. O botão **Manual de instruções**, no canto superior direito, abre o [guia ilustrado](docs/Manual_TeXame.pdf) no leitor de PDF do computador.
 
-## Primeira prova
+## Banco de questões
 
-O repositório não inclui provas nem banco de questões. O programa cria as pastas dos assuntos na primeira abertura. Clique em **Banco de questões**, cadastre os seus arquivos e clique em **Atualizar**. As quantidades exibidas no manual são ilustrativas.
+> **O banco começa vazio.** O repositório inclui os modelos LaTeX. As provas e os enunciados ficam no computador do professor. As telas preenchidas deste guia usam dados de demonstração.
 
-Para experimentar, escolha 5 questões, marque Híbrida e defina 2 dissertativas e 3 objetivas. Na linha Bissecção, indique 1 dissertativa e 2 objetivas. Em Bases numéricas, indique 1 de cada tipo. Use os botões de cada coluna diretamente. Desmarcar um assunto zera as duas colunas. Clique em Gerar prova e confira a prévia. Iniciar sorteia as questões e compila a prova. Cancelar mantém a seleção sem gerar arquivos. Os números D / O indicam o estoque de dissertativas e objetivas.
+Na primeira abertura, o TeXame cria a pasta `questões` com 13 assuntos de Cálculo Numérico. O contador acima da lista mostra o total de dissertativas e objetivas disponíveis. Ao lado de **Assuntos da prova**, outro contador indica quantas provas já foram salvas.
 
-## Banco
+![Primeira abertura do TeXame com o banco vazio, os botões do cabeçalho e os contadores zerados](docs/telas/inicio.png)
 
-Cada subpasta de questões representa um assunto. Para adicionar assuntos ou arquivos com o programa aberto, clique em Atualizar.
+1. Clique em **Banco de questões** para abrir a pasta no Explorador de Arquivos.
+2. Escolha a subpasta do assunto ou crie uma nova. Salve cada enunciado em um arquivo `.tex` separado, em UTF-8.
+3. Comece o nome com **d** para dissertativas ou **o** para objetivas. Use nomes diferentes para cada questão.
+4. Volte ao TeXame e clique em **Atualizar**. Na coluna **Disp. D / O**, o primeiro valor indica dissertativas e o segundo, objetivas.
 
-Use um arquivo UTF-8 por questão. Comece o nome com d ou o e termine com .tex. Escreva o enunciado sem preâmbulo. Nas objetivas, use o ambiente alternativas com quatro itens. Também é possível incluir o ambiente questao completo com pontuação opcional. 
+### Organização dos arquivos
 
-## Imagens das questões
+A estrutura abaixo ilustra como organizar seus arquivos locais.
 
-Cada assunto tem sua própria pasta img, criada ao abrir ou atualizar o banco. Para usar questões/bissecção/img/grafico.png, escreva no arquivo da questão:
+~~~text
+TeXame/
+├── Base_provas/                 Modelos, cabeçalho e estilos LaTeX
+├── docs/                        Manual e imagens da interface
+├── img/                         Logotipo e ícone do aplicativo
+├── questões/
+│   ├── bases-numericas/
+│   └── bissecção/
+│       ├── dbissec01.tex        Dissertativa
+│       ├── obissec01.tex        Objetiva
+│       └── img/
+│           └── grafico.png      Figura do assunto
+└── Provas/                      Criada ao gerar a primeira prova
+    ├── prova01.tex
+    └── prova01.pdf
+~~~
+
+### Formato dos enunciados
+
+Escreva o conteúdo sem preâmbulo e sem o ambiente `document`. O TeXame envolve o enunciado no ambiente `questao` quando ele ainda não está presente. Para uma dissertativa, basta escrever o enunciado. Para uma objetiva, use quatro alternativas, como neste modelo.
+
+~~~tex
+Insira o enunciado aqui.
+
+\begin{alternativas}
+  \item Primeira alternativa
+  \item Segunda alternativa
+  \item Terceira alternativa
+  \item Quarta alternativa
+\end{alternativas}
+~~~
+
+Para incluir uma figura, salve-a em `img` dentro da pasta do assunto. Por exemplo, uma questão de Bissecção pode usar `questões/bissecção/img/grafico.png` com o comando abaixo.
 
 ~~~tex
 \includegraphics[width=0.7\linewidth]{grafico.png}
 ~~~
 
-Também funciona com img/grafico.png. Assuntos diferentes podem ter imagens com o mesmo nome. A pasta Base_provas/img continua disponível para imagens compartilhadas.
+## Primeira prova
 
-## Saída
+Para reproduzir a tela do início deste guia, cadastre pelo menos as quantidades indicadas abaixo. Escolha **6** em **Total de questões**, selecione **Híbrida** e defina **3 dissertativas**. O TeXame reserva as outras 3 vagas para objetivas.
 
-Iniciar cria Provas/provaXX.tex e Provas/provaXX.pdf e abre o PDF automaticamente. Os auxiliares são temporários. As referências usam diretamente Base_provas e questões. Alterar ou excluir uma questão pode afetar provas já geradas. Para preservar uma versão final, guarde o PDF. Os comentários antes de cada inclusão indicam a origem. O próximo número segue o maior número existente em Provas. As objetivas vêm primeiro para corresponder à folha de respostas.
+| Assunto | Dissertativas (azul) | Objetivas (verde) | Total |
+|---|---:|---:|---:|
+| Bases numéricas | 2 | 0 | 2 |
+| Bissecção | 1 | 2 | 3 |
+| Derivadas numéricas | 0 | 1 | 1 |
+| **Total** | **3** | **3** | **6** |
 
-O pdfLaTeX deve estar disponível no PATH. Em caso de erro, o programa preserva o .tex e mostra o diagnóstico. Para testar os três formatos com dados temporários e TeX Live instalado, execute python check_tex.py. O teste usa uma pasta temporária.
+Use **+** e **−** ou digite as quantidades nas colunas. Ao completar o total, os assuntos livres ficam esmaecidos. Para trocar uma questão, reduza primeiro a quantidade na coluna correspondente. Desmarcar um assunto zera a linha inteira.
+
+### Prévia e compilação
+
+| 1. Confira a seleção | 2. Acompanhe a geração |
+|---|---|
+| ![Janela de prévia com os assuntos, totais e botões Cancelar e Iniciar](docs/telas/previa.png) | ![Progresso da segunda etapa de compilação em 60%](docs/telas/progresso.png) |
+| Clique em **Gerar prova**. Confira os totais. **Cancelar** permite editar a seleção sem criar arquivos. | Clique em **Iniciar** para sortear e compilar. Ao chegar a 100%, a janela fecha e o PDF abre automaticamente. |
+
+Use **Limpar** para voltar à configuração inicial de cinco dissertativas. As provas salvas e o banco permanecem intactos.
+
+### Onde ficam as provas?
+
+Em `Provas/`, cada avaliação recebe um par de arquivos, como `prova01.tex` e `prova01.pdf`. A numeração continua a partir do maior número existente. O contador considera o par uma única prova.
+
+**Guarde o PDF aprovado.** O arquivo principal usa caminhos relativos para ler o banco e os modelos. Se precisar recompilar exatamente a mesma prova no futuro, preserve também as versões originais dos enunciados, das figuras e dos modelos.
+
+## Solução de problemas
+
+| Situação | O que verificar |
+|---|---|
+| O programa não abre | Execute `python texame.py` no PowerShell para ver a mensagem de erro. Confira se instalou as dependências com o mesmo Python. |
+| Um arquivo não aparece na contagem | Confira o prefixo, a extensão `.tex` e a pasta do assunto. Verifique se o arquivo tem conteúdo e clique em **Atualizar**. |
+| **Gerar prova** está desabilitado | Compare os totais com a distribuição solicitada e com a disponibilidade de cada tipo por assunto. |
+| A compilação falhou | Confira `pdflatex --version` e o diagnóstico exibido. O arquivo `.tex` preservado em `Provas/` identifica os enunciados utilizados. |
+| O PDF não abriu | Localize o arquivo em `Provas/` e verifique o leitor de PDF padrão do Windows. |
+
+Para testar os três formatos sem usar seu banco, execute `python check_tex.py`. O teste utiliza arquivos temporários e requer o pdfLaTeX instalado.
+
+---
+
+Programa elaborado por **Prof. Izaias Neri**.
