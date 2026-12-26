@@ -1,0 +1,75 @@
+% ==============================================================================
+% ARQUIVO: alternativas4.tex
+% DESCRIÇÃO: Folha de respostas dinâmica (4 alternativas) livre de erro \noalign
+% USO NO ARQUIVO DA PROVA:
+%   \def\qtdquestoes{8}   % <-- Defina a quantidade desejada antes do \input
+%   \input{alternativas4}
+% ==============================================================================
+
+% Valor padrão (10 questões) caso \qtdquestoes não seja informado na prova
+\providecommand{\qtdquestoes}{10}
+
+% Estilo da bolha com a letra centralizada
+\providecommand{\op}[1]{%
+	\tikz[baseline=(c.base)]{
+		\node[
+		shape=circle,
+		draw=senacAzul,
+		line width=0.7pt,
+		inner sep=0pt,
+		minimum size=4.6mm,
+		font=\scriptsize\bfseries\color{senacAzul}
+		] (c) {#1};
+	}%
+}
+
+% Construtor 100% expansível de linhas (evita Misplaced \noalign com \rowcolor)
+\ExplSyntaxOn
+\cs_new:Npn \__gab_linha:n #1 {
+	\int_if_odd:nTF { #1 }
+	{ \rowcolor{white} }
+	{ \rowcolor{cinzaFundo} }
+	\textbf{\small\color{senacAzul}\int_compare:nNnT { #1 } < { 10 } { 0 }#1}
+	& \op{A} & \op{B} & \op{C} & \op{D} \\ \hline
+}
+\cs_new:Npn \gerarlinhasgabarito #1 {
+	\int_step_function:nN { #1 } \__gab_linha:n
+}
+\ExplSyntaxOff
+
+% Renderiza a caixa com a tabela pronta
+\par\vspace{0.4cm}\noindent
+\begin{tcolorbox}[
+	enhanced,
+	colback=white,
+	colframe=senacAzul,
+	colbacktitle=senacAzul,
+	coltitle=white,
+	fonttitle=\bfseries\small,
+	title={FOLHA DE RESPOSTAS --- QUESTÕES OBJETIVAS},
+	boxrule=1pt,
+	arc=2.5mm,
+	left=3mm, right=3mm, top=3mm, bottom=3mm
+	]
+	\footnotesize\color{darkgray}
+	\textbf{\color{senacLaranja}Atenção:} Preencha completamente o círculo da alternativa correta com caneta azul ou preta. 
+	\hfill \textit{Exemplo:} \tikz[baseline=-0.6ex]{\fill[senacAzul] (0,0) circle (2.2mm);}
+	
+	\vspace{6pt}
+	{\color{cinzaBorda}\hrule height 0.6pt}
+	\vspace{8pt}
+	
+	\centering
+	\renewcommand{\arraystretch}{1.35}
+	\begin{tabularx}{0.75\linewidth}{@{} >{\centering\arraybackslash}p{1.6cm} *{4}{>{\centering\arraybackslash}X} @{}}
+		\rowcolor{senacAzul}
+		\textcolor{white}{\footnotesize\bfseries Questão} & 
+		\textcolor{white}{\footnotesize\bfseries A} & 
+		\textcolor{white}{\footnotesize\bfseries B} & 
+		\textcolor{white}{\footnotesize\bfseries C} & 
+		\textcolor{white}{\footnotesize\bfseries D} \\
+		\hline
+		\gerarlinhasgabarito{\qtdquestoes}
+	\end{tabularx}
+\end{tcolorbox}
+\vspace{0.4cm}

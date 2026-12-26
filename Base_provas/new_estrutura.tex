@@ -1,0 +1,173 @@
+% ==============================================================================
+% ARQUIVO: new_estrutura.tex
+% DESCRIÇÃO: Preâmbulo padrão para provas, listas de exercícios e apostilas
+% AUTOR: Prof. Izaias Neri (Atualizado e otimizado)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% 1. CODIFICAÇÃO, IDIOMA E TIPOGRAFIA
+% ------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}       % Permite acentuação direta (ç, ã, é) no código-fonte
+\usepackage[T1]{fontenc}          % Melhora a hifenização e codificação de fontes no PDF
+\usepackage[brazilian]{babel}     % Traduz termos automáticos (Figura, Tabela, Sumário) para PT-BR
+\usepackage{lmodern}              % Fonte vetorizada de alta qualidade (evita serrilhado)
+\usepackage{arev}                 % Fonte sans-serif limpa e legível para todo o corpo de texto
+\usepackage{arevmath}             % Aplica a mesma estética da fonte Arev às fórmulas matemáticas
+\usepackage{microtype}            % Refinamento microtipográfico (melhora justificação e espaçamento)
+\usepackage[normalem]{ulem}       % Permite sublinhados personalizados (\uline, \uwave) sem alterar \emph
+
+% ------------------------------------------------------------------------------
+% 2. LAYOUT DE PÁGINA, MARGENS E ESPAÇAMENTO
+% ------------------------------------------------------------------------------
+\usepackage[
+    left=1.8cm, 
+    right=1.8cm, 
+    top=1.8cm, 
+    bottom=2.2cm
+]{geometry}                       % Define as margens da folha A4 de forma precisa
+\usepackage{indentfirst}          % Indenta o primeiro parágrafo após títulos de seção
+\usepackage{setspace}             % Controle de espaçamento entre linhas (\singlespacing, \onehalfspacing)
+\onehalfspacing                   % Define espaçamento 1.5 como padrão para facilitar a leitura
+\usepackage{multicol}             % Permite dividir partes do texto ou alternativas em colunas
+\setlength{\columnsep}{0.8cm}     % Define a distância entre as colunas do multicol
+\usepackage{lastpage}             % Permite referenciar o número total de páginas (\pageref{LastPage})
+\usepackage{fancyhdr}             % Personalização de cabeçalhos e rodapés de página
+
+% Configuração padrão de cabeçalho e rodapé das páginas seguintes
+\pagestyle{fancy}
+\fancyhf{}                        % Limpa cabeçalhos e rodapés padrão
+\renewcommand{\headrulewidth}{0pt}% Remove a linha superior
+\fancyfoot[L]{\footnotesize\color{gray} Prof. Izaias Neri}
+\fancyfoot[R]{\footnotesize\color{gray} Página \thepage\ de \pageref{LastPage}}
+
+% ------------------------------------------------------------------------------
+% 3. CORES E CAIXAS DE DESTAQUE (IDENTIDADE VISUAL)
+% ------------------------------------------------------------------------------
+\usepackage[table,dvipsnames,svgnames]{xcolor} % Suporte avançado a cores em textos, tabelas e caixas
+
+% Paleta institucional baseada no logotipo do Senac
+\definecolor{senacAzul}{HTML}{004A8D}     % Azul institucional principal
+\definecolor{senacLaranja}{HTML}{F7941D}  % Laranja institucional de destaque
+\definecolor{cinzaFundo}{HTML}{F4F6F9}    % Cinza muito claro para fundos suaves
+\definecolor{cinzaBorda}{HTML}{CBD5E1}    % Cinza médio para linhas e bordas discretas
+
+\usepackage[most]{tcolorbox}      % Cria caixas modernas com bordas arredondadas, títulos e sombras
+\usepackage{mdframed}             % Mantido para compatibilidade com arquivos antigos (ex: teo.tex)
+
+% ------------------------------------------------------------------------------
+% 4. MATEMÁTICA, FÍSICA E UNIDADES DE MEDIDA
+% ------------------------------------------------------------------------------
+\usepackage{amsmath}              % Recursos matemáticos essenciais (matrizes, align, casos)
+\usepackage{amsfonts}             % Fontes matemáticas adicionais (\mathbb{R}, \mathbb{N})
+\usepackage{amssymb}              % Símbolos matemáticos extras (\therefore, \nexists, \Box)
+\usepackage{mathtools}            % Complementa e corrige falhas do amsmath
+\usepackage{cancel}               % Permite riscar/simplificar termos em equações (\cancel{x})
+\usepackage{icomma}               % Evita espaço extra após a vírgula decimal no modo matemático (3,14)
+\usepackage[locale=FR]{siunitx}   % Formatação padrão do Sistema Internacional (\SI{10}{m/s^2})
+
+\everymath{\displaystyle}         % Faz limites, somatórios e frações aparecerem em tamanho grande
+
+% ------------------------------------------------------------------------------
+% 5. GRÁFICOS, IMAGENS E DESENHOS VETORIAIS
+% ------------------------------------------------------------------------------
+\usepackage{graphicx}             % Inserção e redimensionamento de imagens (\includegraphics)
+\graphicspath{{img/}{./}}         % Busca imagens na pasta 'img/' ou na raiz do projeto
+\usepackage{float}                % Permite forçar a posição exata de figuras/tabelas com [H]
+\usepackage{wrapfig}              % Permite alinhar texto ao redor de figuras pequenas
+\usepackage{tikz}                 % Criação de desenhos geométricos, diagramas e vetores
+\usetikzlibrary{arrows.meta, calc, angles, quotes, patterns} % Bibliotecas úteis para geometria/física
+\usepackage{pgfplots}             % Plotagem de gráficos de funções 2D e 3D de alta precisão
+\pgfplotsset{compat=1.18}         % Garante compatibilidade com recursos recentes do pgfplots
+\usepackage{pdfpages}             % Permite inserir páginas de arquivos PDF externos (\includepdf)
+
+% ------------------------------------------------------------------------------
+% 6. TABELAS E LISTAS DE QUESTÕES
+% ------------------------------------------------------------------------------
+\usepackage{booktabs}             % Linhas horizontais profissionais para tabelas (\toprule, \midrule)
+\usepackage{multirow}             % Mesclagem vertical de células em tabelas
+\usepackage{tabularx}             % Tabelas com largura total ajustável automaticamente
+\usepackage{array}                % Melhor controle de alinhamento vertical e largura de colunas
+\usepackage{enumitem}             % Controle total sobre listas (ideal para alternativas a, b, c, d)
+
+% Configuração padrão para alternativas de múltipla escolha
+\newlist{alternativas}{enumerate}{1}
+\setlist[alternativas]{label=\textbf{(\alph*)}, itemsep=4pt, topsep=4pt}
+
+% ------------------------------------------------------------------------------
+% 7. CÓDIGOS DE PROGRAMAÇÃO (PYTHON, C, ETC.)
+% ------------------------------------------------------------------------------
+\usepackage{listings}             % Formatação de blocos de código-fonte
+\usepackage{listingsutf8}         % Suporte a acentos dentro de comentários de código
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{senacAzul}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{senacLaranja},
+    backgroundcolor=\color{cinzaFundo},
+    frame=single,
+    rulecolor=\color{cinzaBorda},
+    breaklines=true,
+    showstringspaces=false,
+    inputencoding=utf8,
+    extendedchars=true
+}
+
+% ------------------------------------------------------------------------------
+% 8. FORMATAÇÃO DE TÍTULOS, AMBIENTES E HIPERLINKS
+% ------------------------------------------------------------------------------
+\usepackage{titlesec}             % Personalização visual de \section e \subsection
+\titleformat{\section}
+    {\color{senacAzul}\large\bfseries}
+    {\color{senacLaranja}\thesection.}
+    {0.5em}
+    {}
+    [\vspace{-0.4em}\color{cinzaBorda}\titlerule] % Adiciona uma linha sutil abaixo da seção
+
+\usepackage{trivfloat}            % Permite criar novos ambientes flutuantes (ex: Quadro)
+\usepackage{makeidx}              % Geração de índice remissivo
+\usepackage{lipsum}               % Geração de texto fictício para testes de layout
+
+% Nota: O fncychap só funciona em classes 'book' ou 'report'. 
+% Mantenha comentado ao usar \documentclass{article} para provas.
+%\usepackage[Sonny]{fncychap}
+
+% Ambientes matemáticos estruturados (Teoremas, Definições, Exemplos)
+\newtheorem{deff}{Definição}[section]
+\newtheorem{exe}{Exemplo}[section]
+\newtheorem{teorema}{Teorema}[section]
+
+% Ambiente prático para enunciados de questões de prova
+\newcounter{questao}
+\newenvironment{questao}[1][]{%
+    \stepcounter{questao}%
+    \par\vspace{0.6em}\noindent%
+    \colorbox{senacAzul}{\color{white}\bfseries\ Questão \thequestao\ }%
+    \ifx&#1&\else\ \textcolor{senacLaranja}{\textbf{(#1)}}\fi%
+    \hspace{0.4em}%
+}{\par\vspace{0.6em}}
+
+% ------------------------------------------------------------------------------
+% 9. ATALHOS MATEMÁTICOS PERSONALIZADOS
+% ------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}                         % Conjunto dos números reais
+\newcommand{\rr}{\mathbb{R}^2}                      % Plano cartesiano R²
+\newcommand{\rrr}{\mathbb{R}^3}                     % Espaço tridimensional R³
+\newcommand{\vet}[1]{\overrightarrow{#1}}           % Vetor genérico
+\newcommand{\vetu}{\overrightarrow{u}}              % Vetor u
+\newcommand{\vetv}{\overrightarrow{v}}              % Vetor v
+\newcommand{\vetw}{\overrightarrow{w}}              % Vetor w
+\newcommand{\vcl}[1]{\overrightarrow{#1} = \overrightarrow{#1_1} + \overrightarrow{#1_2} + \cdots + \overrightarrow{#1_n}}
+\newcommand{\matriz}[4]{\begin{bmatrix} #1 & #2\\ #3 & #4 \end{bmatrix}} % Matriz 2x2 rápida
+
+% ------------------------------------------------------------------------------
+% 10. HIPERLINKS (DEVE SER SEMPRE O ÚLTIMO PACOTE CARREGADO)
+% ------------------------------------------------------------------------------
+\usepackage[
+    colorlinks=true, 
+    pdfstartview=FitV, 
+    linkcolor=senacAzul, 
+    citecolor=senacAzul, 
+    urlcolor=senacLaranja
+]{hyperref}

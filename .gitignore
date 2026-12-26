@@ -1,0 +1,21 @@
+# Conte?do local do professor
+/Provas/
+/quest?es/
+/questoes/
+/Respostas/
+/Arquivo_TeXame/
+/layouts/
+*.tex
+!/Base_provas/*.tex
+*.pdf
+!/docs/Manual_TeXame.pdf
+*.aux
+*.synctex.gz
+*.log
+*.out
+__pycache__/
+*.pyc
+.venv/
+.env
+.vscode/
+.idea/

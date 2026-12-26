@@ -1,0 +1,147 @@
+% ==============================================================================
+% ARQUIVO: base_prova.tex
+% DESCRIÇÃO: Template base de avaliação com 10 questões estruturadas
+% DEPENDÊNCIAS: new_estrutura.tex, newcabecalho.tex, alternativas4.tex
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% 1. Carrega o preâmbulo padrão e o cabeçalho institucional
+\input{new_estrutura}
+\input{newcabecalho}
+
+\begin{document}
+	
+	% 2. Gera o cabeçalho da prova: {DISCIPLINA}{CURSO}{AVALIAÇÃO}
+	\cabecalhoprova{NOME DA DISCIPLINA}{Engenharias}{Avaliação PXX}
+	
+	% 3. Caixa de instruções gerais ao aluno
+	\begin{tcolorbox}[
+		colback=cinzaFundo,
+		colframe=cinzaBorda,
+		boxrule=0.5pt,
+		arc=2mm,
+		fontupper=\footnotesize
+		]
+		\textbf{\color{senacAzul}Instruções:} Leia atentamente cada questão. Desenvolva os cálculos de forma organizada e utilize caneta esferográfica azul ou preta para as respostas finais e preenchimento da folha de respostas.
+	\end{tcolorbox}
+	
+	% 4. Folha de respostas dinâmica configurada para 10 questões
+	\def\qtdquestoes{10}
+	\input{alternativas4}
+	
+	% ==============================================================================
+	% INÍCIO DAS QUESTÕES (10 QUESTÕES)
+	% ==============================================================================
+	
+	% ==================== QUESTÃO 01 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 01.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 02 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 02.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 03 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 03.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 04 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 04.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 05 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 05.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 06 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 06.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 07 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 07.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 08 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 08.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 09 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 09.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+	% ==================== QUESTÃO 10 ====================
+	\begin{questao}[1,0 ponto]
+		Insira aqui o enunciado da questão 10.
+		\begin{alternativas}
+			\item Alternativa A
+			\item Alternativa B
+			\item Alternativa C
+			\item Alternativa D
+		\end{alternativas}
+	\end{questao}
+	
+\end{document}
