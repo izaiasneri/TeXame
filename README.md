@@ -5,7 +5,7 @@
 <h1 align="center">TeXame para Cálculo Numérico</h1>
 
 <p align="center">
-  <a href="#instalação-no-windows">Instalação</a> ·
+  <a href="https://github.com/izaiasneri/TeXame/releases/download/v1.0.0/TeXame_Setup.exe"><strong>Baixar para Windows x64</strong></a> ·
   <a href="#banco-de-questões">Banco de questões</a> ·
   <a href="#primeira-prova">Primeira prova</a> ·
   <a href="docs/Manual_TeXame.pdf">Manual em PDF</a>
@@ -25,6 +25,20 @@ O **TeXame** é um aplicativo para professores que montam provas em LaTeX. Você
 
 ## Instalação no Windows
 
+**[Baixar TeXame 1.0.0 para Windows 10 e 11 x64 (149 MB)](https://github.com/izaiasneri/TeXame/releases/download/v1.0.0/TeXame_Setup.exe)** · [Manual em PDF](https://github.com/izaiasneri/TeXame/releases/download/v1.0.0/Manual_TeXame.pdf) · [SHA-256](https://github.com/izaiasneri/TeXame/releases/download/v1.0.0/SHA256.txt)
+
+O instalador inclui Python, PySide6 e o compilador pdfLaTeX com os pacotes necessários aos modelos fornecidos. O aplicativo funciona offline.
+
+1. Baixe e execute **TeXame_Setup.exe**. Se já usa o TeXame, feche o programa antes de atualizar.
+2. Escolha se deseja um atalho na área de trabalho e clique em **Instalar**.
+3. Clique em **Abrir TeXame**. Use **Banco de questões** para cadastrar os enunciados e **Atualizar** para recarregar a lista.
+
+Os arquivos ficam em `%LOCALAPPDATA%\Programs\TeXame`. O instalador não tem assinatura digital. Para conferir a integridade, execute `Get-FileHash .\TeXame_Setup.exe -Algorithm SHA256` no PowerShell na pasta do download e compare o resultado com o arquivo SHA-256 da versão.
+
+### Executar pelo código-fonte (opcional)
+
+As instruções a seguir são para quem deseja rodar o código Python diretamente. Se você instalou o executável, siga para [Banco de questões](#banco-de-questões).
+
 Instale [Python](https://www.python.org/downloads/windows/) 3.10 ou superior, em uma versão compatível com PySide6, e uma distribuição LaTeX como o [TeX Live](https://tug.org/texlive/). Confirme no PowerShell que os dois comandos estão disponíveis no `PATH`.
 
 ~~~powershell
@@ -32,7 +46,7 @@ python --version
 pdflatex --version
 ~~~
 
-### 1. Baixe o projeto
+#### 1. Baixe o projeto
 
 [Baixe o ZIP](https://github.com/izaiasneri/TeXame/archive/refs/heads/main.zip), extraia os arquivos e abra o PowerShell na pasta que contém `requirements.txt`. Se preferir usar Git, execute estes comandos para baixar e entrar na pasta.
 
@@ -41,7 +55,7 @@ git clone https://github.com/izaiasneri/TeXame.git
 cd TeXame
 ~~~
 
-### 2. Instale as dependências e abra o programa
+#### 2. Instale as dependências e abra o programa
 
 ~~~powershell
 python -m pip install -r requirements.txt
@@ -143,7 +157,7 @@ Em `Provas/`, cada avaliação recebe um par de arquivos, como `prova01.tex` e `
 | A compilação falhou | Confira `pdflatex --version` e o diagnóstico exibido. O arquivo `.tex` preservado em `Provas/` identifica os enunciados utilizados. |
 | O PDF não abriu | Localize o arquivo em `Provas/` e verifique o leitor de PDF padrão do Windows. |
 
-Para testar os três formatos sem usar seu banco, execute `python check_tex.py`. O teste utiliza arquivos temporários e requer o pdfLaTeX instalado.
+Na versão em código-fonte, para testar os três formatos sem usar seu banco, execute `python check_tex.py`. O teste utiliza arquivos temporários e requer o pdfLaTeX instalado.
 
 ---
 
